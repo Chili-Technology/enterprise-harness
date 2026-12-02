@@ -16,7 +16,8 @@ What exists today is the single-ticket loop, inherited from [jyeann/claude-setup
 | `.claude/rules/` | Five short always-loaded rules (security, testing, working agreement, model routing, git, agents). |
 | `.claude/agents/` | `planner`, `architect`, `tdd-guide`, `code-reviewer`, `spec-reviewer`, `security-reviewer`, `harness-improver`. |
 | `.claude/commands/` | `/harness-build` and `/harness-improve`. |
-| `.claude/skills/engineering-reference/` | On-demand reference the code reviewer reads. |
+| `.claude/skills/` | `engineering-reference` (code reviewer's reference), `security-review` and `accessibility` (cited by the standards catalogue), `design-sessions` (owner phrases, one writer per page, done only with a check line). |
+| `.github/workflows/ci.yml` | Fast CI on every pull request: `harness-tests` and `secret-scan`. No heavy gate job yet. |
 | `docs/` | [Architecture](docs/architecture.md), [roadmap](docs/roadmap.md), decision records in `docs/adr/`. |
 | `.github/ISSUE_TEMPLATE/` | Spec and ticket templates. |
 | `GLOSSARY.md` | The terms these docs use. |
@@ -35,7 +36,6 @@ Restart Claude Code in that project so the hooks load. The agent cannot stop unt
 
 ## Known issues
 
-- **17 inherited harness tests fail in this repository.** They were copied from claude-setup and check files that only exist there (CI workflows, the standards catalogue, the marketplace manifest, the `design-sessions` skill). Each needs either the file it expects or removal. All 1035 pass in claude-setup. Tracked in the first ticket.
 - **Guard false positive across repositories.** When a Claude Code session's primary project is a different repository, the guard that scans scripts for owner state does not recognise this repository's harness files as exempt, and blocks running its own tests. Run sessions with this repository as the primary project.
 - **No dollar cap.** Time and iterations are capped. Spend is not.
 - **Sandbox needs `bwrap` and `socat`.** Without them only deny rules and shell guards apply.

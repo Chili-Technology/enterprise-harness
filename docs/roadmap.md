@@ -6,7 +6,7 @@ Track these from the start, per ticket: human interventions, rework after review
 
 | Phase | Build | Exit criterion |
 |---|---|---|
-| 0. Make the foundation green | Fix or remove the 17 inherited tests that reference claude-setup-only files. Add CI that runs the harness tests. | The harness test suite passes in this repository, in CI, on a pull request. |
+| 0. Make the foundation green (done: all 1047 harness tests pass locally; CI `harness-tests` runs them on pull requests) | Fixed or removed the 17 inherited tests that referenced claude-setup-only files. Added CI that runs the harness tests. | The harness test suite passes in this repository, in CI, on a pull request. |
 | 1. One team, one repo, tickets only | Run the single-ticket loop on well-specified tickets in a real repository. | A few dozen gated tickets, and most pass human review without rework. |
 | 2. Raise the gate | Hidden holdout, contract tests, integration tests on the merged result, security and dependency scans. | Measure how often a green ticket still fails review or production. Drive that rate down. |
 | 3. Parallelize | Isolated workers, merge queue, conflict policy, dollar cap. | Merged results do not break each other, and spend stays inside the cap. |

@@ -1,5 +1,5 @@
 {
-  "_about": "Adapter catalogue (#62, spec #55). Read by orch-product-team when it proposes a stack at kickoff and by pipeline.js for the design phase's Stack section; no always-loaded rule refers to it. Fixture paths are relative to the claude-setup repository root (fixtures are not installed into product repositories).",
+  "_about": "Adapter catalogue (#62, spec #55). Read by orch-product-team when it proposes a stack at kickoff and by pipeline.js for the design phase's Stack section; no always-loaded rule refers to it. Fixture paths are relative to the harness source repository root (fixtures are not installed into product repositories).",
   "statuses": {
     "proven": "fixture green in CI and at least one product built with it",
     "experimental": "fixture green only",
@@ -19,7 +19,7 @@
       "checks": ["tests", "replicates", "type check", "coverage", "test-quality", "holdout", "journeys", "mutation"],
       "missingChecks": [],
       "limits": [".tsx and .jsx files are not supported (Node's type stripping does not handle JSX)", "the type check runs only when typecheck.command is set"],
-      "fixture": "testbench/retro-board"
+      "fixture": ".claude/harness/fixtures/todo-api"
     },
     {
       "id": "vitest-stryker",

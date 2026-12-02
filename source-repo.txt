@@ -1,0 +1,3 @@
+This file marks the root of a harness source repository (enterprise-harness).
+Product repositories are set up from it, never in it: .claude/harness/lib/repo-setup.js refuses to set up this directory
+and does not check runs started here. It sits outside .claude/, so bin/install.js never copies it into a product.
