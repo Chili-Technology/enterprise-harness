@@ -6,7 +6,7 @@ request whose checks pass, and the checks themselves cannot be quietly weakened.
 
 | File | Purpose |
 |---|---|
-| `/.github/workflows/ci.yml` | CI for **this** repo. Fast checks: `harness-tests` (all tests, 90% coverage floor) and `secret-scan` (tree + PR history). Full gate: `gate-retro-board`, `gate-slug-react`, `eval-kit-selftest`. |
+| `/.github/workflows/ci.yml` | CI for **this** repo. Fast checks only: `harness-tests` (the whole harness test suite) and `secret-scan` (tree + PR history). There is no full-gate job yet (roadmap phase 2). |
 | `verify.yml` | Template for a project **built with** the harness. Fast checks: `protected-files`, `secret-scan`. Full gate: `verify` (strong verify). Copy to `.github/workflows/`. |
 | `ruleset.json` | Branch ruleset for the default branch: PR required, required checks pinned to the Actions app, no force-push, no deletion. |
 | `protect.sh` | Creates or updates that ruleset with `gh`. Dry run unless `--apply`. |

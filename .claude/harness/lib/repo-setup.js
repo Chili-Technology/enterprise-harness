@@ -211,8 +211,12 @@ function environmentRow(targetDir, repo, environment, check) {
   return { ...row, status: 'done', detail: `recorded ${environment} in ${ENV_FILE}` };
 }
 
-// claude-setup itself: its `jyeann` marketplace serves the product-team plugin from its own .claude folder.
+// The harness source repositories (claude-setup, enterprise-harness): products are set up from them, never in them.
+// claude-setup is recognised by its `jyeann` marketplace serving the product-team plugin from its own .claude folder.
+// A source repository without a marketplace carries a `source-repo.txt` file at its root instead; it is outside
+// .claude/, so install.js never copies it into a product.
 function isSetupSource(dir) {
+  if (exists(path.join(dir, 'source-repo.txt'))) return true;
   try {
     const m = JSON.parse(fs.readFileSync(path.join(dir, '.claude-plugin', 'marketplace.json'), 'utf8'));
     return m.name === MARKETPLACE && (m.plugins || []).some((p) => p && p.name === 'product-team' && path.resolve(dir, String(p.source)) === path.resolve(dir, '.claude'));

@@ -19,7 +19,7 @@ const RULESET = JSON.parse(fs.readFileSync(path.join(HARNESS, 'ci', 'ruleset.jso
 const REQUIRED = RULESET.rules.find((r) => r.type === 'required_status_checks').parameters.required_status_checks.map((c) => c.context);
 
 const WORKFLOWS = {
-  'ci.yml': { text: CI, heavy: ['gate-retro-board', 'gate-slug-react', 'eval-kit-selftest'], fast: ['harness-tests', 'secret-scan'], required: REQUIRED },
+  'ci.yml': { text: CI, heavy: [], fast: ['harness-tests', 'secret-scan'], required: REQUIRED },
   'verify.yml': { text: TEMPLATE, heavy: ['verify'], fast: ['protected-files', 'secret-scan'], required: ['verify', 'protected-files', 'secret-scan'] },
 };
 
@@ -155,11 +155,6 @@ for (const [file, wf] of Object.entries(WORKFLOWS)) {
     }
   });
 }
-
-test('ci.yml keeps testbench/ Markdown (golden artifacts, prompts, specs) as gate inputs', () => {
-  for (const job of WORKFLOWS['ci.yml'].heavy) assert.match(jobBlock(CI, job), /docs-only\.js --base "origin\/\$BASE_REF" --keep testbench\//, job);
-  assert.ok(fs.existsSync(path.join(REPO_ROOT, 'testbench', 'retro-board', 'tune', 'golden')), 'the selftest grades Markdown under testbench/');
-});
 
 test('the expression evaluator handles the operators the workflows use', () => {
   const ctx = { a: { b: 'x' }, functions: { f: (v) => `${v}!` } };
